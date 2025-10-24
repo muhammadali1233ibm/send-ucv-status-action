@@ -1,0 +1,40 @@
+name: 'Send UCV Status'
+description: 'A GitHub Action to send User Code Validation (UCV) status.'
+author: 'Your Name'
+
+inputs:
+  buildDisplayName:
+    description: 'The display name of the build (used for version_name and version_id_external).'
+    required: true
+  tenantId:
+    description: 'The tenant ID associated with the deployment.'
+    required: true
+  appName:
+    description: 'The name of the application being deployed.'
+    required: true
+  envId:
+    description: 'The environment ID where the deployment is happening.'
+    required: true
+  envName:
+    description: 'The environment name where the deployment is happening.'
+    required: true
+  start_time:
+    description: 'The start time of the deployment (in epoch format).'
+    required: true
+  end_time:
+    description: 'The end time of the deployment (in epoch format).'
+    required: true
+  endpoint:
+    description: 'The API endpoint to send the payload to.'
+    required: true
+  token:
+    description: 'The authorization token for the API.'
+    required: true
+
+runs:
+  using: 'node16'
+  main: 'src/main.js'
+
+branding:
+  icon: 'check-circle' # GitHub-supported icon
+  color: 'blue'        # GitHub-supported color

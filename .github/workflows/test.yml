@@ -1,0 +1,26 @@
+name: Test UCV Action
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Run UCV Action
+        uses: ./ # Use the local action
+        with:
+          status: success
+          endpoint: https://example.com/api/ucv
+          token: your-token
+          projectName: Test Project
+          buildId: 12345
+          commitHash: abcdef123456
+          branchName: main
+          repositoryUrl: https://github.com/your-repo
+          validationDetails: All tests passed
